@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Asmita ❤️</title>
+
+<style>
+body{
+  text-align:center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffd6e7,#ffeaf4);
+  padding:40px;
+  overflow-x:hidden;
+}
+
+button{
+  padding:14px 22px;
+  font-size:18px;
+  margin:10px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+.hidden{
+  display:none;
+}
+
+#runBtn,#runBtn2{
+  position:absolute;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.innerHTML="❤️";
+ h.className="heart";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(Math.random()*20+15)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},600);
+</script>
+
+
+<!-- SCREEN 1 -->
+<div id="s1">
+<h1>Asmita 🥹</h1>
+<h2>Text me right now please 💌</h2>
+
+<button onclick="go('s2')">Yes ❤️</button>
+<button id="runBtn" onmouseover="runAway()">No 😢</button>
+</div>
+
+
+<!-- SCREEN 2 -->
+<div id="s2" class="hidden">
+<h2>Am I annoying you? 🥹</h2>
+<p>Give me reply on insta 😒😭</p>
+
+<button onclick="rude()">Yes you're annoying me 🙂‍↕️</button>
+<button onclick="myGirl()">You're my man how could you annoy me 🫠</button>
+</div>
+
+
+<!-- REACTION -->
+<div id="reaction" class="hidden"></div>
+
+
+<!-- SECRET BUTTON -->
+<div id="secretBtn" class="hidden">
+<button onclick="go('secret')">Click here for secret message 🔐</button>
+</div>
+
+
+<!-- SECRET MESSAGE -->
+<div id="secret" class="hidden">
+<h3>
+"I would recognise you in total darkness, were you mute and I deaf. ❤️<br><br>
+I would recognise you in another lifetime entirely, in different bodies, different times. ✨<br><br>
+And I would love you in all of this, until the very last star in the sky burnt out into oblivion. 🌌💫"
+</h3>
+
+<button onclick="go('surprise')">Click next for surprise 🎁</button>
+<button id="runBtn2" onmouseover="runAway2()">Leave 🙄</button>
+</div>
+
+
+<!-- FINAL MESSAGE -->
+<div id="surprise" class="hidden">
+<h3>
+💖 Will you be mine? 💖<br><br>
+
+I fell for you without even realizing it 🫠❤️<br><br>
+
+You are my first thought when I wake ☀️  
+and my last wish before I sleep 🌙✨<br><br>
+
+My life is simple, but my love for you is infinite ♾️💞<br><br>
+
+I don’t need the world 🌍  
+I just need you and your soul next to mine 🤍🫶<br><br>
+
+Until my very last breath 🌹💫<br><br>
+
+I love you more than I ever planned to ❤️🥹💍
+</h3>
+</div>
+
+
+
+<script>
+
+function go(id){
+ document.querySelectorAll("body > div").forEach(d=>d.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+}
+
+/* Running buttons */
+function runAway(){
+ let btn=document.getElementById("runBtn");
+ btn.style.left=Math.random()*window.innerWidth+"px";
+ btn.style.top=Math.random()*window.innerHeight+"px";
+}
+
+function runAway2(){
+ let btn=document.getElementById("runBtn2");
+ btn.style.left=Math.random()*window.innerWidth+"px";
+ btn.style.top=Math.random()*window.innerHeight+"px";
+}
+
+
+/* RUDE FLOW (Instant) */
+function rude(){
+ go("reaction");
+ document.getElementById("reaction").innerHTML =
+ "Why you gotta be so rude 🙄🤨<br><br> I'm gonna marry you anyway 🫠💍";
+
+ document.getElementById("secretBtn").classList.remove("hidden");
+}
+
+
+/* SWEET FLOW (Instant) */
+function myGirl(){
+ go("reaction");
+ document.getElementById("reaction").innerHTML =
+ "That's my girl 👧 🌏🌎";
+
+ document.getElementById("secretBtn").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
